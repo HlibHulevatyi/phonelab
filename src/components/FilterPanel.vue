@@ -36,12 +36,7 @@ const sortOptions = [
 
       <p class="filter-label">Systém</p>
       <v-radio-group v-model="selectedSystem" hide-details>
-        <v-radio
-          v-for="system in systemOptions"
-          :key="system"
-          :label="system"
-          :value="system"
-        />
+        <v-radio v-for="system in systemOptions" :key="system" :label="system" :value="system" />
       </v-radio-group>
 
       <p class="filter-label">Zoradiť</p>

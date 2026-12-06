@@ -10,15 +10,8 @@ import EmptyState from '@/components/EmptyState.vue'
 const phoneStore = usePhoneStore()
 const { phones } = storeToRefs(phoneStore)
 
-const {
-  searchText,
-  selectedBrands,
-  selectedSystem,
-  sortBy,
-  brands,
-  filteredPhones,
-  resetFilters,
-} = usePhoneFilter(phones)
+const { searchText, selectedBrands, selectedSystem, sortBy, brands, filteredPhones, resetFilters } =
+  usePhoneFilter(phones)
 </script>
 
 <template>
@@ -40,13 +33,7 @@ const {
       <p class="result-count">Nájdené telefóny: {{ filteredPhones.length }}</p>
 
       <v-row v-if="filteredPhones.length > 0">
-        <v-col
-          v-for="phone in filteredPhones"
-          :key="phone.id"
-          cols="12"
-          sm="6"
-          lg="4"
-        >
+        <v-col v-for="phone in filteredPhones" :key="phone.id" cols="12" sm="6" lg="4">
           <PhoneCard :phone="phone" />
         </v-col>
       </v-row>

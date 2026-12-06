@@ -17,8 +17,7 @@ export function usePhoneFilter(phones: Ref<Phone[]>) {
 
     const result = phones.value.filter((phone) => {
       const matchesText =
-        phone.nazov.toLowerCase().includes(text) ||
-        phone.znacka.toLowerCase().includes(text)
+        phone.nazov.toLowerCase().includes(text) || phone.znacka.toLowerCase().includes(text)
       const matchesBrand =
         selectedBrands.value.length === 0 || selectedBrands.value.includes(phone.znacka)
       const matchesSystem =

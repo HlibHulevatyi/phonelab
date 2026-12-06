@@ -11,8 +11,8 @@ const phoneStore = usePhoneStore()
 
   <div v-if="phoneStore.compareCount > 0">
     <p class="hint">
-      Porovnávaš {{ phoneStore.compareCount }} z 3 telefónov.
-      Najlepšie hodnoty sú zvýraznené zelenou farbou.
+      Porovnávaš {{ phoneStore.compareCount }} z 3 telefónov. Najlepšie hodnoty sú zvýraznené
+      zelenou farbou.
     </p>
 
     <div class="chips">

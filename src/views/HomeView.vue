@@ -16,21 +16,15 @@ const featuredPhones = computed(() => {
   <section class="hero">
     <h1>Nájdi svoj ideálny smartfón</h1>
     <p>
-      Prehliadaj {{ phoneStore.phones.length }} smartfónov, porovnaj ich parametre
-      a ulož si obľúbené.
+      Prehliadaj {{ phoneStore.phones.length }} smartfónov, porovnaj ich parametre a ulož si
+      obľúbené.
     </p>
-    <v-btn color="primary" size="large" :to="{name: 'catalog' }"> Prejsť do katalógu </v-btn>
+    <v-btn color="primary" size="large" :to="{ name: 'catalog' }"> Prejsť do katalógu </v-btn>
   </section>
 
   <h2 class="section-title">Odporúčané modely</h2>
   <v-row>
-    <v-col
-      v-for="phone in featuredPhones"
-      :key="phone.id"
-      cols="12"
-      sm="6"
-      md="3"
-    >
+    <v-col v-for="phone in featuredPhones" :key="phone.id" cols="12" sm="6" md="3">
       <PhoneCard :phone="phone" />
     </v-col>
   </v-row>

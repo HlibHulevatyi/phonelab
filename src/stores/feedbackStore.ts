@@ -44,9 +44,13 @@ export const useFeedbackStore = defineStore('feedback', () => {
   }
 
   // ----- LOCALSTORAGE -----
-  watch(items, (newValue) => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(newValue))
-  }, { deep: true })
+  watch(
+    items,
+    (newValue) => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(newValue))
+    },
+    { deep: true },
+  )
 
   return { items, count, averageRating, addFeedback, removeFeedback }
 })

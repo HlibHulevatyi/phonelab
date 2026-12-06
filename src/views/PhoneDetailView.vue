@@ -98,13 +98,7 @@ const similarPhones = computed(() => {
     <template v-if="similarPhones.length > 0">
       <h2 class="section-title">Podobné telefóny</h2>
       <v-row>
-        <v-col
-          v-for="item in similarPhones"
-          :key="item.id"
-          cols="12"
-          sm="6"
-          md="4"
-        >
+        <v-col v-for="item in similarPhones" :key="item.id" cols="12" sm="6" md="4">
           <PhoneCard :phone="item" />
         </v-col>
       </v-row>

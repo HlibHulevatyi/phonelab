@@ -17,12 +17,12 @@ const imageUrl = computed(() => getImageUrl(props.phone.obrazok))
 <template>
   <v-card class="phone-card">
     <v-img :src="imageUrl" :alt="phone.nazov" height="180" class="phone-image">
-        <template #error>
-            <div class="image-fallback">
-              <v-icon icon="mdi-cellphone" size="64" />
-            </div>
-          </template>
-        </v-img>
+      <template #error>
+        <div class="image-fallback">
+          <v-icon icon="mdi-cellphone" size="64" />
+        </div>
+      </template>
+    </v-img>
     <v-card-item>
       <v-card-subtitle>{{ phone.znacka }}</v-card-subtitle>
       <v-card-title>{{ phone.nazov }}</v-card-title>
@@ -52,7 +52,7 @@ const imageUrl = computed(() => getImageUrl(props.phone.obrazok))
       />
       <v-btn variant="text" :to="{ name: 'phone-detail', params: { id: phone.id } }">
         Detail
-      </v-btn>      
+      </v-btn>
     </v-card-actions>
   </v-card>
 </template>

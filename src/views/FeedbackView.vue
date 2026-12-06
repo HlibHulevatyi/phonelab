@@ -10,8 +10,8 @@ const feedbackStore = useFeedbackStore()
 <template>
   <h1 class="page-title">Recenzie a návrhy</h1>
   <p class="intro">
-    Ako sa ti páči PhoneLab? Napíš, čo sa ti páči alebo čo by sme mohli zlepšiť.
-    Recenzie sa ukladajú v tvojom prehliadači.
+    Ako sa ti páči PhoneLab? Napíš, čo sa ti páči alebo čo by sme mohli zlepšiť. Recenzie sa
+    ukladajú v tvojom prehliadači.
   </p>
 
   <v-row>
@@ -27,8 +27,8 @@ const feedbackStore = useFeedbackStore()
     <v-col cols="12" md="7">
       <div v-if="feedbackStore.count > 0">
         <p class="summary">
-          Priemerné hodnotenie: {{ feedbackStore.averageRating.toFixed(1) }} / 5
-          (počet recenzií: {{ feedbackStore.count }})
+          Priemerné hodnotenie: {{ feedbackStore.averageRating.toFixed(1) }} / 5 (počet recenzií:
+          {{ feedbackStore.count }})
         </p>
         <FeedbackItem
           v-for="item in feedbackStore.items"
