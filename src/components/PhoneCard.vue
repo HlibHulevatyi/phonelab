@@ -1,18 +1,28 @@
 <script setup lang="ts">
-import type { Phone } from "@/types/phone";
-import { usePhoneStore } from "@/stores/phoneStore";
-import FavoriteButton from "./FavoriteButton.vue";
-import CompareButton from "./CompareButton.vue";
+import { computed } from 'vue'
+import type { Phone } from '@/types/phone'
+import { usePhoneStore } from '@/stores/phoneStore'
+import { getImageUrl } from '@/services/phoneService'
+import FavoriteButton from './FavoriteButton.vue'
+import CompareButton from './CompareButton.vue'
 
-defineProps<{
+const props = defineProps<{
   phone: Phone
 }>()
 
 const phoneStore = usePhoneStore()
+const imageUrl = computed(() => getImageUrl(props.phone.obrazok))
 </script>
 
 <template>
   <v-card class="phone-card">
+    <v-img :src="imageUrl" :alt="phone.nazov" height="180" class="phone-image">
+        <template #error>
+            <div class="image-fallback">
+              <v-icon icon="mdi-cellphone" size="64" />
+            </div>
+          </template>
+        </v-img>
     <v-card-item>
       <v-card-subtitle>{{ phone.znacka }}</v-card-subtitle>
       <v-card-title>{{ phone.nazov }}</v-card-title>
@@ -54,8 +64,23 @@ const phoneStore = usePhoneStore()
   flex-direction: column;
 }
 
+.phone-image {
+  flex-grow: 0;
+  margin-top: 16px;
+}
+
+.image-fallback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  opacity: 0.4;
+}
+
 .v-card-title {
   white-space: normal;
+  font-size: 1.125rem;
+  line-height: 1.4;
 }
 
 .specs {

@@ -6,6 +6,7 @@ import PhoneCard from '@/components/PhoneCard.vue'
 import FavoriteButton from '@/components/FavoriteButton.vue'
 import CompareButton from '@/components/CompareButton.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import { getImageUrl } from '@/services/phoneService'
 
 const props = defineProps<{
   id: string
@@ -37,24 +38,38 @@ const similarPhones = computed(() => {
       Späť do katalógu
     </v-btn>
 
-    <section class="detail-header">
-      <p class="brand">{{ phone.znacka }}</p>
-      <h1>{{ phone.nazov }}</h1>
-      <p class="description">{{ phone.popis }}</p>
-      <p class="price">{{ phone.cena }} €</p>
+    <v-row class="detail-header">
+      <v-col cols="12" md="5">
+        <v-card class="image-card">
+          <v-img :src="getImageUrl(phone.obrazok)" :alt="phone.nazov" height="320">
+            <template #error>
+              <div class="image-fallback">
+                <v-icon icon="mdi-cellphone" size="96" />
+              </div>
+            </template>
+          </v-img>
+        </v-card>
+      </v-col>
 
-      <div class="actions">
-        <CompareButton
-          :active="phoneStore.isInCompare(phone.id)"
-          :disabled="phoneStore.isCompareFull"
-          @toggle="phoneStore.toggleCompare(phone.id)"
-        />
-        <FavoriteButton
-          :active="phoneStore.isFavorite(phone.id)"
-          @toggle="phoneStore.toggleFavorite(phone.id)"
-        />
-      </div>
-    </section>
+      <v-col cols="12" md="7">
+        <p class="brand">{{ phone.znacka }}</p>
+        <h1>{{ phone.nazov }}</h1>
+        <p class="description">{{ phone.popis }}</p>
+        <p class="price">{{ phone.cena }} €</p>
+
+        <div class="actions">
+          <CompareButton
+            :active="phoneStore.isInCompare(phone.id)"
+            :disabled="phoneStore.isCompareFull"
+            @toggle="phoneStore.toggleCompare(phone.id)"
+          />
+          <FavoriteButton
+            :active="phoneStore.isFavorite(phone.id)"
+            @toggle="phoneStore.toggleFavorite(phone.id)"
+          />
+        </div>
+      </v-col>
+    </v-row>
 
     <h2 class="section-title">Parametre</h2>
     <v-card>
@@ -113,6 +128,22 @@ const similarPhones = computed(() => {
 
 .detail-header {
   padding: 24px 0;
+}
+
+.detail-header {
+  padding: 24px 0;
+}
+
+.image-card {
+  padding: 16px;
+}
+
+.image-fallback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  opacity: 0.4;
 }
 
 .brand {

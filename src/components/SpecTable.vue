@@ -82,7 +82,7 @@ th {
 }
 
 .best {
-  color: #4caf50;
+  color: #2e7d32;
   font-weight: 700;
 }
 </style>

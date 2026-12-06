@@ -9,7 +9,20 @@ import { createVuetify } from "vuetify";
 import App from "./App.vue";
 import router from "./router";
 
-const vuetify = createVuetify();
+const vuetify = createVuetify({
+  theme: {
+    defaultTheme: 'light',
+    themes: {
+      light: {
+        colors: {
+          background: '#F5F6F8',
+          surface: '#FFFFFF',
+          primary: '#1565C0',
+        },
+      },
+    },
+  },
+});
 
 const app = createApp(App);
 
