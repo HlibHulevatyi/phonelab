@@ -16,6 +16,13 @@ const phoneStore = usePhoneStore()
     <v-card-item>
       <v-card-subtitle>{{ phone.znacka }}</v-card-subtitle>
       <v-card-title>{{ phone.nazov }}</v-card-title>
+
+      <template #append>
+        <FavoriteButton
+          :active="phoneStore.isFavorite(phone.id)"
+          @toggle="phoneStore.toggleFavorite(phone.id)"
+        />
+      </template>
     </v-card-item>
 
     <v-card-text>
@@ -35,12 +42,7 @@ const phoneStore = usePhoneStore()
       />
       <v-btn variant="text" :to="{ name: 'phone-detail', params: { id: phone.id } }">
         Detail
-      </v-btn>
-      <v-spacer />
-      <FavoriteButton
-        :active="phoneStore.isFavorite(phone.id)"
-        @toggle="phoneStore.toggleFavorite(phone.id)"
-      />
+      </v-btn>      
     </v-card-actions>
   </v-card>
 </template>
@@ -50,6 +52,10 @@ const phoneStore = usePhoneStore()
   height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.v-card-title {
+  white-space: normal;
 }
 
 .specs {

@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { RouterView } from "vue-router";
+import { RouterView } from 'vue-router'
+import TheNavigation from '@/components/TheNavigation.vue'
 </script>
 
 <template>
   <v-app>
-    <v-app-bar color="primary">
-      <v-app-bar-title>PhoneLab</v-app-bar-title>
-    </v-app-bar>
+    <TheNavigation />
 
     <v-main>
       <v-container>
@@ -16,4 +15,11 @@ import { RouterView } from "vue-router";
   </v-app>
 </template>
 
-<style scoped></style>
+<style scoped>
+.footer {
+  flex-grow: 0;
+  justify-content: center;
+  opacity: 0.7;
+  font-size: 0.875rem;
+}
+</style>
