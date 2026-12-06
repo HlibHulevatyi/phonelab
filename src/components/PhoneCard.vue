@@ -4,19 +4,11 @@ import { usePhoneStore } from "@/stores/phoneStore";
 import FavoriteButton from "./FavoriteButton.vue";
 import CompareButton from "./CompareButton.vue";
 
-const props = defineProps<{
-  phone: Phone;
-}>();
+defineProps<{
+  phone: Phone
+}>()
 
-const phoneStore = usePhoneStore();
-
-function toggleCompare() {
-  if (phoneStore.isInCompare(props.phone.id)) {
-    phoneStore.removeFromCompare(props.phone.id);
-  } else {
-    phoneStore.addToCompare(props.phone.id);
-  }
-}
+const phoneStore = usePhoneStore()
 </script>
 
 <template>
@@ -39,8 +31,11 @@ function toggleCompare() {
       <CompareButton
         :active="phoneStore.isInCompare(phone.id)"
         :disabled="phoneStore.isCompareFull"
-        @toggle="toggleCompare"
+        @toggle="phoneStore.toggleCompare(phone.id)"
       />
+      <v-btn variant="text" :to="{ name: 'phone-detail', params: { id: phone.id } }">
+        Detail
+      </v-btn>
       <v-spacer />
       <FavoriteButton
         :active="phoneStore.isFavorite(phone.id)"

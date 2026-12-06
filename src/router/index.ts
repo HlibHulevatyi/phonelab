@@ -14,6 +14,12 @@ const router = createRouter({
       name: "catalog",
       component: () => import('@/views/CatalogView.vue'),
     },
+        {
+      path: '/telefon/:id',
+      name: 'phone-detail',
+      component: () => import('@/views/PhoneDetailView.vue'),
+      props: true,
+    },
   ],
 });
 

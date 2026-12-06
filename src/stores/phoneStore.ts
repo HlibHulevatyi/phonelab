@@ -70,6 +70,14 @@ export const usePhoneStore = defineStore('phones', () => {
     compareList.value = compareList.value.filter((compareId) => compareId !== id)
   }
 
+    function toggleCompare(id: number) {
+    if (isInCompare(id)) {
+      removeFromCompare(id)
+    } else {
+      addToCompare(id)
+    }
+  }
+
   // ----- LOCALSTORAGE -----
   watch(favorites, (newValue) => {
     localStorage.setItem('phonelab-favorites', JSON.stringify(newValue))
@@ -95,5 +103,6 @@ export const usePhoneStore = defineStore('phones', () => {
     isInCompare,
     addToCompare,
     removeFromCompare,
+    toggleCompare,
   }
 })
