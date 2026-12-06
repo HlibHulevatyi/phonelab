@@ -20,6 +20,11 @@ const router = createRouter({
       component: () => import('@/views/PhoneDetailView.vue'),
       props: true,
     },
+    {
+      path: '/porovnanie',
+      name: 'compare',
+      component: () => import('@/views/CompareView.vue'),
+    },
   ],
 });
 

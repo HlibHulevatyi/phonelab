@@ -54,6 +54,12 @@ function isBest(row: SpecRow, phone: Phone): boolean {
 
 <template>
   <v-table>
+        <thead v-if="phones.length > 1">
+      <tr>
+        <th></th>
+        <th v-for="phone in phones" :key="phone.id">{{ phone.nazov }}</th>
+      </tr>
+    </thead>
     <tbody>
       <tr v-for="row in rows" :key="row.key">
         <th>{{ row.label }}</th>
