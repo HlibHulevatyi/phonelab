@@ -19,6 +19,7 @@ const featuredPhones = computed(() => {
       Prehliadaj {{ phoneStore.phones.length }} smartfónov, porovnaj ich parametre
       a ulož si obľúbené.
     </p>
+    <v-btn color="primary" size="large" :to="{name: 'catalog' }"> Prejsť do katalógu </v-btn>
   </section>
 
   <h2 class="section-title">Odporúčané modely</h2>
